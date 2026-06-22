@@ -1,6 +1,6 @@
 ## c i c a d a - b e t a 
 
-a lightweight, private, sandboxed cryptocurrencywallet
+a lightweight, private, sandboxed cryptocurrency wallet
 
 
 
