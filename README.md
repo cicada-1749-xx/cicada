@@ -1,72 +1,104 @@
-# CICADA
+## c i c a d a - b e t a 
 
-self-hosted, multi-chain cryptocurrency wallet that runs entirely on your machine. No cloud, no accounts, no tracking.
+a lightweight, private, sandboxed cryptocurrencywallet
 
-Supports **Bitcoin**, **Litecoin**, **Ethereum**, **Solana**, and **Monero** ( in production)
 
----
 
-## HOW IT WORKS
 
-Cicada runs a lightweight Node.js backend on your machine (`localhost:1749`) and serves a browser-based frontend. Your keys never leave your device. All encryption happens locally.
+## i n s t a l l a t i o n
+<details>
+<summary> linux / mac </summary>
 
----
+extract and run:
 
-## GETTING STARTED
-
-### Linux / macOS
-```bash
-bash wallet.sh
+```bass
+bash your-directory/cicada/run.sh
 ```
-The script will detect your system, install Node.js if needed, install dependencies, start the backend, and open the wallet in your browser automatically.
+or a direct run from your file manager
 
-### Windows
-Double-click `windows.vbs`.
+</details>
 
-Node.js will be downloaded automatically if not found. Your browser will open when the server is ready.
 
-> **Note:** Windows may show a SmartScreen warning on first run. Click **More info → Run anyway**. This is a one-time prompt.
+<details>
+<summary> windows </summary>
+extract and run:
 
-### Android (Termux)
-Install [Termux](https://termux.dev) from F-Droid, then:
-```bash
-bash wallet.sh
 ```
-Open `http://localhost:1749` in your browser manually if it doesn't open automatically.
+windows.vbs
+```
+</details>
+
+
+
+<details>
+<summary> android - termux </summary>
+
+ciacada folder must exist non-zipped in the `Downloads` directory
+
+grant termux storage access using :
+```
+termux-setup-storage
+```
+
+then, 
+```
+bash storage/downloads/cicada/run.sh
+```
+
+after first run and setup you can run subsequently in termux with
+
+```
+cicada
+```
+
+</details>
+
+<details>
+<summary> ios </summary>
+not - supported
+</details>
+
+
 
 ---
 
-## FIRST RUN
+## s e c u r i t y
 
-On first launch you will be prompted to create a **master password**. This password encrypts your wallet sessions locally. It cannot be recovered if lost — store it somewhere safe.
+all wallet sessions are encrypted with AES-256-GCM using your master password
 
----
+mnemonics and private keys are never stored in plaintext
 
-## SECURITY
+everything runs on localhost — no data leaves your machine
 
-- All wallet sessions are encrypted with AES-256-GCM using your master password
-- Key derivation uses scrypt (N=16384) — brute force resistant
-- Mnemonics and private keys are never stored in plaintext
-- Everything runs on localhost — no data leaves your machine
-- The session file lives in `active-sessions/` and the backup folder in `backup/`
+basically, its secure asf
 
----
 
-## WALLET FILES
+ ---
 
-`.cicada` files in the `backup/` folder are encrypted wallet backups. They are:
+## b a c k u p
 
-- Password-protected with AES-256-GCM
-- Safe to copy between devices
-- Independent of the session system — import them on any Cicada install
+backups are written to `.cicada` files
+
+you can find these files in `cicada/backup` or `Downloads/cicada-backup` on Android 
+
+all `.cicada` files are password-protected with AES-256-GCM, safe to copy between devices and independent of the session system — import them on any `cicada` install
 
 To move wallets between devices, copy the `.cicada` files from `backup/` and import them on the new machine.
 
 ---
 
-## API KEYS
 
-Cicada requires API keys for chain data. Create a `.env` file in the project root:
+
+
+
+---
+
+## a p i - k e y s
+
+cicada requires API keys for chain data. this beta version has required keys bundled in the package so personal keys are not necessary, yet:
+
+if this somehow becomes a major project api keys can be applied by populating a `.env` file in the root directory with:
+
 
 ```
 PORT=1749
@@ -77,46 +109,48 @@ HELIUS_KEY=your_helius_key
 COINGECKO_KEY=your_coingecko_key
 ```
 
-- **Alchemy** — Ethereum RPC ([alchemy.com](https://alchemy.com), free tier works)
-- **Helius** — Solana RPC ([helius.dev](https://helius.dev), free tier works)
-- **CoinGecko** — Price feeds ([coingecko.com](https://coingecko.com), free tier works)
+[alchemy.com](https://alchemy.com)
 
-Bitcoin and Litecoin use public APIs (Blockstream, Blockcypher) — no key needed.
+[helius.dev](https://helius.dev)
+
+[coingecko.com](https://coingecko.com)
+
+free tiers are valid as at 22-06-26
 
 ---
 
-## SUPPORTED CHAINS
+## s u p p o r t e d - c h a i n s
 
-| Chain    | Send | Receive | History | Testnet |
+| chain    | send | receive | history | testnet |
 |----------|------|---------|---------|---------|
-| Bitcoin  | ✓    | ✓       | mempool.space | ✓ |
-| Litecoin | ✓    | ✓       | blockchair.com | ✓ |
-| Ethereum | ✓    | ✓       | etherscan.io | ✓ (Sepolia) |
-| Solana   | ✓    | ✓       | solscan.io | ✓ (Devnet) |
-| Monero   | —    | ✓       | xmrchain.net | ✓ (Stagenet) |
+| bitcoin  | ✓    | ✓       | mempool.space | ✓ |
+| litecoin | ✓    | ✓       | blockchair.com | ✓ |
+| ethereum | ✓    | ✓       | etherscan.io | ✓ (Sepolia) |
+| solana   | ✓    | ✓       | solscan.io | ✓ (Devnet) |
+| monero   | —    | ✓       | xmrchain.net | ✓ (Stagenet) |
 
----
+<details>
+<summary>in production...</summary>
 
-## STOPPING THE WALLET
+- monero full framework
+- DEX Swap
+- custom derivation/generation Paths
+- ERC-20, TRC-20 and SPL token support
+- custom scripts
 
-### Linux / macOS / Android
-Press `Ctrl+C` in the terminal running the wallet.
+</details>
+----
 
-### Windows
-Open Task Manager and end the `node.exe` process.
+# 1 7 4 9
 
----
 
-## COMING SOON
 
-- ERC-20 and SPL token support
-- DEX swap routing
-- Monero send
-- Windows native launcher (.exe)
-- iOS support
 
----
 
-## DISCLAIMER
 
-This is experimental software. Use at your own risk. Always back up your seed phrases independently of this application. The authors are not responsible for lost funds.
+
+
+
+
+
+
