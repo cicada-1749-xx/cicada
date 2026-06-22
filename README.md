@@ -6,6 +6,8 @@ a lightweight, private, sandboxed cryptocurrency wallet
 
 
 ## i n s t a l l a t i o n
+
+[releases](https://github.com/cicada-1749-xx/cicada/releases)
 <details>
 <summary> linux / mac </summary>
 
